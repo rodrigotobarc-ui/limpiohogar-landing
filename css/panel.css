@@ -1,0 +1,238 @@
+/* ══════════════════════════════════════
+   LimpioHogar — Panel de solicitudes (equipo)
+   ══════════════════════════════════════ */
+
+.panel-page {
+  background: var(--color-bg-alt);
+  min-height: 100vh;
+}
+
+.panel-back {
+  padding: 10px 20px;
+  font-size: 0.9375rem;
+}
+
+.panel {
+  padding: calc(var(--navbar-height) + 40px) 0 64px;
+}
+
+.panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.panel__subtitle {
+  color: var(--color-text-light);
+}
+
+.panel__notice {
+  max-width: 560px;
+  margin: 40px auto 0;
+  background: #fff;
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.panel__notice-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+/* Filtros */
+.panel__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.panel__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius-btn);
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.panel__filter.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.panel__count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: var(--border-radius-btn);
+  background: var(--color-bg-alt);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.panel__filter.is-active .panel__count {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+#panel-feedback {
+  margin: 0 0 16px;
+}
+
+/* Lista y tarjetas */
+.panel__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.panel__empty {
+  color: var(--color-text-light);
+  grid-column: 1 / -1;
+}
+
+.pcard {
+  background: #fff;
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.pcard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pcard__title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+.pcard__date {
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+.pcard__section {
+  border-top: 1px solid var(--color-bg-alt);
+  padding: 10px 0;
+}
+
+.pcard__line {
+  font-size: 0.9375rem;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.pcard__line strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.pcard__link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.pcard__link--wa {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.pcard__actions,
+.pcard__confirm-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pcard__actions {
+  border-top: 1px solid var(--color-bg-alt);
+  padding-top: 14px;
+}
+
+.pcard__confirm {
+  border-top: 1px solid var(--color-bg-alt);
+  padding-top: 14px;
+}
+
+.pcard__confirm-text {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.panel-btn {
+  padding: 10px 20px;
+  font-size: 0.9375rem;
+}
+
+.panel-btn--danger {
+  background: #fff;
+  color: #c62828;
+  border-color: #c62828;
+}
+
+.panel-btn--danger:hover {
+  background: #c62828;
+  color: #fff;
+}
+
+.panel-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .panel__lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+  .panel {
+    padding-top: calc(var(--navbar-height) + 24px);
+  }
+  .panel .section-title {
+    font-size: 1.5rem;
+  }
+  .panel__header .btn {
+    width: 100%;
+  }
+  .pcard {
+    padding: 20px 16px;
+  }
+  .pcard__actions .btn,
+  .pcard__confirm-buttons .btn {
+    flex: 1;
+  }
+  .panel-back {
+    padding: 8px 14px;
+    font-size: 0.875rem;
+  }
+}

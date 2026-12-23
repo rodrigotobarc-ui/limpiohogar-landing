@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Panel de solicitudes - LimpioHogar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/clientes.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-page">
+
+  <nav class="navbar navbar--scrolled">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo">
+        <img src="images/logo-limpiohogar.png" alt="LimpioHogar" class="navbar__logo-img" height="15">
+      </a>
+      <a href="/" class="btn btn--outline panel-back">Volver al sitio</a>
+    </div>
+  </nav>
+
+  <main class="panel">
+    <div class="container">
+      <div class="panel__header">
+        <div>
+          <h1 class="section-title">Solicitudes de visita</h1>
+          <p class="panel__subtitle">Revisa, confirma o rechaza las solicitudes de los clientes.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="panel-refresh" hidden>Actualizar</button>
+      </div>
+
+      <div class="panel__notice" id="panel-loading">
+        <p>Cargando...</p>
+      </div>
+
+      <div class="panel__notice" id="panel-login" hidden>
+        <p class="panel__notice-text">Inicia sesión para continuar</p>
+        <a href="/" class="btn btn--accent">Ir al sitio para ingresar</a>
+      </div>
+
+      <div class="panel__notice" id="panel-denied" hidden>
+        <p class="panel__notice-text">No tienes acceso a esta página</p>
+        <a href="/" class="btn btn--accent">Volver al sitio</a>
+      </div>
+
+      <div id="panel-app" hidden>
+        <div class="panel__filters" role="tablist" aria-label="Filtrar por estado">
+          <button type="button" class="panel__filter is-active" data-filtro="pendiente">Pendientes <span class="panel__count" data-count="pendiente">0</span></button>
+          <button type="button" class="panel__filter" data-filtro="confirmada">Confirmadas <span class="panel__count" data-count="confirmada">0</span></button>
+          <button type="button" class="panel__filter" data-filtro="rechazada">Rechazadas <span class="panel__count" data-count="rechazada">0</span></button>
+          <button type="button" class="panel__filter" data-filtro="cancelada">Canceladas <span class="panel__count" data-count="cancelada">0</span></button>
+          <button type="button" class="panel__filter" data-filtro="todas">Todas <span class="panel__count" data-count="todas">0</span></button>
+        </div>
+        <div id="panel-feedback" class="form-feedback"></div>
+        <div id="panel-lista" class="panel__lista"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

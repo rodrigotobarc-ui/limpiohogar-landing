@@ -139,6 +139,8 @@
     const loggedIn = !!session;
     document.querySelectorAll('[data-auth="out"]').forEach(el => { el.hidden = loggedIn; });
     document.querySelectorAll('[data-auth="in"]').forEach(el => { el.hidden = !loggedIn; });
+    const isAdmin = !!(session && session.user && session.user.app_metadata && session.user.app_metadata.role === 'admin');
+    document.querySelectorAll('[data-auth="admin"]').forEach(el => { el.hidden = !isAdmin; });
   }
 
   function emit(session) {
