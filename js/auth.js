@@ -6,12 +6,17 @@
 (function () {
   const sb = window.lhSupabase;
   const cameFromEmailLink = /access_token|type=signup|code=/.test(window.location.hash + window.location.search);
+  const cameFromRecoveryLink = /type=recovery/.test(window.location.hash + window.location.search);
 
   window.lhSession = null;
 
   const modal = document.getElementById('auth-modal');
   const loginForm = document.getElementById('login-form');
   const signupForm = document.getElementById('signup-form');
+  const forgotForm = document.getElementById('forgot-form');
+  const recoveryForm = document.getElementById('recovery-form');
+  const modalTitle = document.getElementById('auth-modal-title');
+  const tabsBar = modal.querySelector('.auth-tabs');
 
   /* ─── Utilidades ─── */
   function showFeedback(el, text, type) {
@@ -50,6 +55,12 @@
     if (code === 'invalid_credentials' || msg.includes('invalid login credentials')) {
       return 'El correo o la contraseña no son correctos.';
     }
+    if (code === 'same_password' || msg.includes('different from the old password')) {
+      return 'La nueva contraseña debe ser distinta de la anterior.';
+    }
+    if (code === 'session_not_found' || code === 'session_expired' || msg.includes('session missing') || msg.includes('expired')) {
+      return 'El enlace venció o ya se usó. Pide uno nuevo desde "¿Olvidaste tu contraseña?".';
+    }
     if (code === 'user_already_exists' || msg.includes('already registered')) {
       return 'Ya existe una cuenta con este correo. Ingresa con tu contraseña.';
     }
@@ -70,6 +81,11 @@
 
   /* ─── Modal ─── */
   function setTab(tab) {
+    const modoEspecial = tab === 'forgot' || tab === 'recovery';
+    tabsBar.hidden = modoEspecial;
+    modalTitle.textContent = tab === 'recovery' ? 'Nueva contraseña'
+      : (tab === 'forgot' ? 'Recuperar contraseña' : 'Tu cuenta LimpioHogar');
+    modal.querySelectorAll('.form-feedback').forEach(hideFeedback);
     modal.querySelectorAll('[data-auth-tab]').forEach(btn => {
       const active = btn.getAttribute('data-auth-tab') === tab;
       btn.classList.toggle('is-active', active);
@@ -82,7 +98,7 @@
 
   function openModal(tab) {
     closeMobileMenu();
-    setTab(tab === 'signup' ? 'signup' : 'login');
+    setTab(['signup', 'forgot', 'recovery'].includes(tab) ? tab : 'login');
     modal.hidden = false;
     document.body.classList.add('auth-modal-open');
     const firstInput = modal.querySelector('[data-auth-panel]:not([hidden]) input');
@@ -101,6 +117,18 @@
   modal.querySelectorAll('[data-auth-close]').forEach(el => el.addEventListener('click', closeModal));
   modal.querySelectorAll('[data-auth-tab]').forEach(btn => {
     btn.addEventListener('click', () => setTab(btn.getAttribute('data-auth-tab')));
+  });
+  modal.querySelectorAll('[data-auth-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-auth-mode');
+      if (mode === 'forgot') {
+        const correo = loginForm.querySelector('#login-email').value.trim();
+        if (correo) forgotForm.querySelector('#forgot-email').value = correo;
+      }
+      setTab(mode);
+      const input = modal.querySelector('[data-auth-panel]:not([hidden]) input');
+      if (input) input.focus();
+    });
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
@@ -137,6 +165,10 @@
       e.preventDefault();
       showFeedback(document.getElementById('signup-feedback'), 'No pudimos cargar el servicio de cuentas. Recarga la página.', 'error');
     });
+    forgotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showFeedback(document.getElementById('forgot-feedback'), 'No pudimos cargar el servicio de cuentas. Recarga la página.', 'error');
+    });
     return;
   }
 
@@ -144,7 +176,12 @@
     // Diferir para no llamar a Supabase dentro del callback.
     setTimeout(() => {
       emit(session);
-      if (session && cameFromEmailLink && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN')) {
+      if (event === 'PASSWORD_RECOVERY') {
+        recoveryForm.reset();
+        openModal('recovery');
+        return;
+      }
+      if (session && cameFromEmailLink && !cameFromRecoveryLink && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN')) {
         scrollToAgenda();
       }
     }, 0);
@@ -243,5 +280,73 @@
     }
     btn.disabled = false;
     btn.textContent = 'Crear cuenta';
+  });
+
+  /* ─── Olvidé mi contraseña ─── */
+  forgotForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const feedback = document.getElementById('forgot-feedback');
+    const btn = forgotForm.querySelector('button[type="submit"]');
+    const email = forgotForm.querySelector('#forgot-email').value.trim();
+    hideFeedback(feedback);
+
+    if (!email) {
+      showFeedback(feedback, 'Escribe tu correo.', 'error');
+      return;
+    }
+
+    const mensajeGenerico = 'Si el correo está registrado, te enviamos un enlace para cambiar tu contraseña. Revisa tu bandeja (y el spam).';
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://limpiohogar.cl/' });
+      const msg = ((error && error.message) || '').toLowerCase();
+      const code = (error && error.code) || '';
+      if (error && (error.status === 429 || code.includes('rate_limit') || msg.includes('rate limit') || msg.includes('security purposes'))) {
+        showFeedback(feedback, 'Espera un momento antes de volver a intentarlo.', 'error');
+      } else {
+        showFeedback(feedback, mensajeGenerico, 'success');
+      }
+    } catch (err) {
+      showFeedback(feedback, mensajeGenerico, 'success');
+    }
+    btn.disabled = false;
+    btn.textContent = 'Enviar enlace';
+  });
+
+  /* ─── Nueva contraseña (desde el enlace del correo) ─── */
+  recoveryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const feedback = document.getElementById('recovery-feedback');
+    const btn = recoveryForm.querySelector('button[type="submit"]');
+    const password = recoveryForm.querySelector('#recovery-password').value;
+    const password2 = recoveryForm.querySelector('#recovery-password2').value;
+    hideFeedback(feedback);
+
+    if (password.length < 8) {
+      showFeedback(feedback, 'La contraseña debe tener al menos 8 caracteres.', 'error');
+      return;
+    }
+    if (password !== password2) {
+      showFeedback(feedback, 'Las contraseñas no coinciden.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+    try {
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) {
+        showFeedback(feedback, translateError(error), 'error');
+      } else {
+        recoveryForm.reset();
+        showFeedback(feedback, 'Contraseña actualizada', 'success');
+        setTimeout(closeModal, 1500);
+      }
+    } catch (err) {
+      showFeedback(feedback, translateError(err), 'error');
+    }
+    btn.disabled = false;
+    btn.textContent = 'Guardar contraseña';
   });
 })();
