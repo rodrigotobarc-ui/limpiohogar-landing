@@ -595,3 +595,19 @@ body.auth-modal-open {
   color: var(--color-text-light);
   margin-bottom: 16px;
 }
+
+/* ─── Hero: ilustración de servicios ─── */
+.hero__image--servicios {
+  background: #F5F7FA;
+}
+
+.hero__image--servicios img {
+  object-fit: contain;
+}
+
+.otros-precios__note {
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: -8px 0 16px;
+}
