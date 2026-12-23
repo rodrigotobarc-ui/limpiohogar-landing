@@ -6,7 +6,41 @@
   display: none !important;
 }
 
-/* ─── Navbar: botones de cuenta ─── */
+/* ─── Navbar: alineación y botones de cuenta ─── */
+.navbar__inner {
+  gap: 24px;
+}
+
+.navbar__logo {
+  flex-shrink: 0;
+}
+
+.navbar__logo-img {
+  height: 40px;
+  width: auto;
+  max-width: none;
+}
+
+.navbar__links {
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.navbar__links a {
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.navbar__cta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
 .auth-nav {
   display: flex;
   align-items: center;
@@ -16,18 +50,43 @@
 .auth-nav .btn {
   padding: 10px 20px;
   font-size: 0.9375rem;
+  line-height: 1.2;
 }
 
-@media (max-width: 1100px) and (min-width: 769px) {
+/* Escritorio mediano: letra y espaciado más compactos */
+@media (max-width: 1279px) {
+  .navbar__inner {
+    gap: 20px;
+  }
+  .navbar__logo-img {
+    height: 34px;
+  }
   .navbar__links {
-    gap: 18px;
+    gap: 16px;
   }
   .navbar__links a {
     font-size: 0.875rem;
   }
+  .auth-nav {
+    gap: 8px;
+  }
   .auth-nav .btn {
-    padding: 8px 14px;
+    padding: 8px 16px;
     font-size: 0.875rem;
+  }
+}
+
+/* Bajo 1140 px no caben todos los elementos: se usa el menú de tres rayitas */
+@media (max-width: 1140px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .mobile-menu {
+    display: block;
   }
 }
 
