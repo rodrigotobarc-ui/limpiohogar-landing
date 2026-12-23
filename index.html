@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LimpioHogar - Servicio de Aseo Profesional en Santiago Chile</title>
-  <meta name="description" content="Servicio de aseo doméstico profesional en Santiago Chile. Limpieza de hogar en Las Condes, Providencia, Vitacura y más comunas. Trabajadoras de confianza, planes desde $35.000. Cotiza hoy.">
-  <meta name="keywords" content="servicio de aseo, limpieza hogar, aseo doméstico, aseo domiciliario, limpieza casa Santiago, servicio limpieza Las Condes, aseo Providencia, limpieza Vitacura, Santiago Chile, trabajadora de aseo, limpieza profunda, aseo recurrente">
+  <title>LimpioHogar - Aseo, Nanas, Gasfitería, Pintura y más servicios para el hogar en Santiago</title>
+  <meta name="description" content="Servicios para el hogar en Santiago Chile: aseo, nanas, arreglos de techumbre, gasfitería, pintura, limpieza de piscinas, jardinería y lavado de autos. Personal de confianza. Crea tu cuenta y agenda tu visita.">
+  <meta name="keywords" content="servicio de aseo, nanas, gasfitería, pintura, arreglos de techumbre, limpieza de piscinas, jardinería, lavado de autos, servicios para el hogar, limpieza hogar, aseo doméstico, aseo domiciliario, limpieza casa Santiago, servicio limpieza Las Condes, aseo Providencia, limpieza Vitacura, Santiago Chile, trabajadora de aseo, limpieza profunda, aseo recurrente">
   <meta name="robots" content="index, follow">
   <meta name="author" content="LimpioHogar">
   <link rel="canonical" href="https://limpiohogar.cl" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="LimpioHogar - Servicio de Aseo Doméstico Profesional en Santiago Chile">
-  <meta property="og:description" content="Limpieza profesional de hogar en Las Condes, Providencia, Vitacura y Santiago. Trabajadoras de confianza, planes desde $35.000.">
+  <meta property="og:title" content="LimpioHogar - Servicios para el hogar en Santiago Chile">
+  <meta property="og:description" content="Aseo, nanas, techumbre, gasfitería, pintura, piscinas, jardinería y lavado de autos en Santiago. Agenda tu visita en línea.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.limpiohogar.cl">
   <meta property="og:image" content="https://www.limpiohogar.cl/images/og-limpiohogar.jpg">
@@ -23,8 +23,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LimpioHogar - Aseo Doméstico Profesional en Santiago">
-  <meta name="twitter:description" content="Limpieza profesional de hogar en Las Condes, Providencia, Vitacura y Santiago Chile.">
+  <meta name="twitter:title" content="LimpioHogar - Servicios para el hogar en Santiago">
+  <meta name="twitter:description" content="Aseo, nanas, techumbre, gasfitería, pintura, piscinas, jardinería y lavado de autos en Santiago Chile.">
   <meta name="twitter:image" content="https://www.limpiohogar.cl/images/og-limpiohogar.jpg">
 
   <!-- Schema.org LocalBusiness -->
@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "LimpioHogar",
-    "description": "Servicio de aseo doméstico profesional en Santiago Chile. Limpieza de hogar en Las Condes, Providencia, Vitacura y más comunas.",
+    "description": "Servicios para el hogar en Santiago Chile: aseo, nanas, arreglos de techumbre, gasfitería, pintura, limpieza de piscinas, jardinería y lavado de autos.",
     "url": "https://www.limpiohogar.cl",
     "logo": "https://www.limpiohogar.cl/images/logo-limpiohogar.png",
     "image": "https://www.limpiohogar.cl/images/og-limpiohogar.jpg",
@@ -76,6 +76,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/clientes.css">
 </head>
 <body>
 
@@ -95,10 +96,14 @@
       </div>
 
       <div class="navbar__cta">
-        <a href="#contacto" class="btn btn--accent">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          Contactar
-        </a>
+        <div class="auth-nav" data-auth="out">
+          <button type="button" class="btn btn--outline" data-auth-open="login">Ingresar</button>
+          <button type="button" class="btn btn--accent" data-auth-open="signup">Crear cuenta</button>
+        </div>
+        <div class="auth-nav" data-auth="in" hidden>
+          <a href="#agenda" class="btn btn--outline" data-auth-goto-agenda>Mi agenda</a>
+          <button type="button" class="btn btn--accent" data-auth-logout>Cerrar sesión</button>
+        </div>
       </div>
 
       <button class="hamburger" id="hamburger" aria-label="Menú">
@@ -112,6 +117,14 @@
       <a href="#precios">Precios</a>
       <a href="#trabaja">Trabaja con Nosotros</a>
       <a href="#contacto">Contacto</a>
+      <div class="mobile-menu__auth" data-auth="out">
+        <button type="button" class="btn btn--outline" data-auth-open="login">Ingresar</button>
+        <button type="button" class="btn btn--accent" data-auth-open="signup">Crear cuenta</button>
+      </div>
+      <div class="mobile-menu__auth" data-auth="in" hidden>
+        <a href="#agenda" class="btn btn--outline" data-auth-goto-agenda>Mi agenda</a>
+        <button type="button" class="btn btn--accent" data-auth-logout>Cerrar sesión</button>
+      </div>
     </div>
   </nav>
 
@@ -121,20 +134,20 @@
       <div class="hero__grid">
         <div class="fade-in">
           <h1 class="hero__title">
-            Tu hogar impecable,
-            <span class="accent">sin esfuerzo</span>
+            Todo lo que tu hogar necesita,
+            <span class="accent">en un solo lugar</span>
           </h1>
-          <p class="hero__subtitle">Servicios profesionales de aseo doméstico en Chile. Confianza, calidad y dedicación para tu hogar.</p>
+          <p class="hero__subtitle">Aseo, nanas, arreglos de techumbre, gasfitería, pintura, limpieza de piscinas, jardinería y lavado de autos. Personal de confianza y una agenda en línea para pedir tu visita.</p>
           <div class="hero__buttons">
             <a href="https://wa.me/56958105602?text=Hola%20LimpioHogar%2C%20quiero%20solicitar%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
               Cotizar por WhatsApp
             </a>
-            <a href="#precios" class="btn btn--outline">Ver Precios</a>
+            <a href="#servicios" class="btn btn--outline">Ver Servicios</a>
           </div>
         </div>
         <div class="hero__image fade-in">
-          <img src="https://images.unsplash.com/photo-1649083047156-e968b917df6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMG1vZGVybiUyMGhvbWUlMjBpbnRlcmlvcnxlbnwxfHx8fDE3NzQxODQzMjV8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Hogar limpio y moderno" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1649083047156-e968b917df6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMG1vZGVybiUyMGhvbWUlMjBpbnRlcmlvcnxlbnwxfHx8fDE3NzQxODQzMjV8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Hogar ordenado y bien mantenido" loading="lazy">
         </div>
       </div>
     </div>
@@ -157,7 +170,7 @@
             <div class="step__number">1</div>
           </div>
           <h3 class="step__title">Contáctanos</h3>
-          <p class="step__desc">Escríbenos por WhatsApp o completa nuestro formulario. Te responderemos en minutos.</p>
+          <p class="step__desc">Crea tu cuenta, escríbenos por WhatsApp o completa nuestro formulario. Te responderemos en minutos.</p>
         </div>
         <!-- Paso 2 -->
         <div class="step fade-in">
@@ -168,7 +181,7 @@
             <div class="step__number">2</div>
           </div>
           <h3 class="step__title">Agenda tu servicio</h3>
-          <p class="step__desc">Elige fecha, hora y tipo de servicio. Nos adaptamos a tu horario.</p>
+          <p class="step__desc">Elige uno de nuestros 8 servicios, los días y el horario. Puede ser una visita puntual o un servicio recurrente.</p>
         </div>
         <!-- Paso 3 -->
         <div class="step fade-in">
@@ -179,14 +192,82 @@
             <div class="step__number">3</div>
           </div>
           <h3 class="step__title">Disfruta tu hogar</h3>
-          <p class="step__desc">Nuestro equipo dejará tu hogar impecable. Garantía de satisfacción.</p>
+          <p class="step__desc">Confirmamos tu solicitud y nuestro equipo se encarga del resto. Garantía de satisfacción.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICIOS ═══════════════ -->
+  <section class="servicios" id="servicios">
+    <div class="container">
+      <div style="text-align:center;" class="fade-in">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">8 servicios para tu hogar, con personal de confianza</p>
+      </div>
+      <div class="servicios__grid">
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Aseo</h3>
+          <p class="servicio-card__desc">Limpieza general y profunda de casas y departamentos, por visita o de forma recurrente.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Nanas</h3>
+          <p class="servicio-card__desc">Apoyo en el cuidado de niños y las tareas del hogar, por días o de lunes a viernes.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Arreglos de techumbre</h3>
+          <p class="servicio-card__desc">Reparación de goteras, tejas y canaletas para proteger tu casa durante todo el año.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Gasfitería</h3>
+          <p class="servicio-card__desc">Filtraciones, llaves, desagües, cálefonts y artefactos sanitarios.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Pintura</h3>
+          <p class="servicio-card__desc">Pintura de interiores y exteriores, muros, rejas y terminaciones.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Limpieza de piscinas</h3>
+          <p class="servicio-card__desc">Aspirado, limpieza de bordes y mantención del agua de tu piscina.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Jardinería</h3>
+          <p class="servicio-card__desc">Corte de pasto, poda, riego y mantención de jardines y terrazas.</p>
+        </div>
+        <div class="servicio-card fade-in">
+          <div class="servicio-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <h3 class="servicio-card__title">Lavado de autos</h3>
+          <p class="servicio-card__desc">Lavado exterior e interior de tu auto en tu domicilio.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════ MISION Y VISION ═══════════════ -->
-  <section class="mision-vision" id="servicios">
+  <section class="mision-vision" id="nosotros">
     <div class="container">
       <div class="mision-vision__grid">
         <div class="mv-card mv-card--light fade-in">
@@ -195,7 +276,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           </div>
           <h3 class="mv-card__title">Nuestra Misión</h3>
-          <p class="mv-card__text">Brindar servicios de aseo doméstico de excelencia que mejoren la calidad de vida de nuestros clientes, ofreciendo soluciones personalizadas con un equipo profesional comprometido con la limpieza, el orden y la satisfacción total.</p>
+          <p class="mv-card__text">Brindar servicios para el hogar de excelencia que mejoren la calidad de vida de nuestros clientes, ofreciendo soluciones personalizadas con un equipo profesional comprometido con la calidad, la confianza y la satisfacción total.</p>
         </div>
         <div class="mv-card mv-card--dark fade-in">
           <div class="mv-card__icon">
@@ -203,7 +284,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           </div>
           <h3 class="mv-card__title">Nuestra Visión</h3>
-          <p class="mv-card__text">Ser la empresa líder en servicios de aseo doméstico en Chile, reconocida por nuestra confiabilidad, profesionalismo y compromiso con el bienestar de nuestros clientes, expandiendo nuestra presencia a nivel nacional.</p>
+          <p class="mv-card__text">Ser la empresa líder en servicios para el hogar en Chile, reconocida por nuestra confiabilidad, profesionalismo y compromiso con el bienestar de nuestros clientes, expandiendo nuestra presencia a nivel nacional.</p>
         </div>
       </div>
     </div>
@@ -214,7 +295,7 @@
     <div class="container">
       <div style="text-align:center;" class="fade-in">
         <h2 class="section-title">Planes y Precios</h2>
-        <p class="section-subtitle">Elige el plan que mejor se adapte a tus necesidades</p>
+        <p class="section-subtitle">Planes de aseo con precio fijo. Los demás servicios se cotizan según la visita.</p>
       </div>
       <div class="precios__grid">
         <!-- Plan Básico -->
@@ -302,6 +383,141 @@
             </li>
           </ul>
           <a href="https://wa.me/56958105602?text=Hola%20LimpioHogar%2C%20quiero%20contratar%20el%20Plan%20Deluxe%20de%20%2485.000" target="_blank" rel="noopener noreferrer" class="btn">Contratar</a>
+        </div>
+      </div>
+      <div class="otros-precios fade-in">
+        <h3 class="otros-precios__title">Otros servicios</h3>
+        <div class="otros-precios__grid">
+          <div class="otro-precio">
+            <span class="otro-precio__name">Nanas</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Arreglos de techumbre</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Gasfitería</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Pintura</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Limpieza de piscinas</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Jardinería</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+          <div class="otro-precio">
+            <span class="otro-precio__name">Lavado de autos</span>
+            <span class="otro-precio__value">Cotización según la visita</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ AGENDA ═══════════════ -->
+  <section class="agenda" id="agenda">
+    <div class="container">
+      <div style="text-align:center;" class="fade-in">
+        <h2 class="section-title">Agenda tu visita</h2>
+        <p class="section-subtitle">Pide cualquiera de nuestros servicios por días sueltos o de forma recurrente</p>
+      </div>
+
+      <div class="agenda__locked" data-auth="out">
+        <p class="agenda__locked-text">Ingresa o crea tu cuenta para agendar una visita</p>
+        <div class="agenda__locked-buttons">
+          <button type="button" class="btn btn--outline" data-auth-open="login">Ingresar</button>
+          <button type="button" class="btn btn--accent" data-auth-open="signup">Crear cuenta</button>
+        </div>
+      </div>
+
+      <div class="agenda__app" data-auth="in" hidden>
+        <form id="agenda-form" class="agenda__form" novalidate>
+          <div class="form-group">
+            <label for="agenda-servicio">Servicio</label>
+            <select id="agenda-servicio" required>
+              <option value="">Elige un servicio</option>
+                <option value="aseo">Aseo</option>
+                <option value="nana">Nana</option>
+                <option value="techumbre">Arreglos de techumbre</option>
+                <option value="gasfiteria">Gasfitería</option>
+                <option value="pintura">Pintura</option>
+                <option value="piscinas">Limpieza de piscinas</option>
+                <option value="jardineria">Jardinería</option>
+                <option value="lavado_autos">Lavado de autos</option>
+            </select>
+          </div>
+
+          <fieldset class="agenda__fieldset">
+            <legend>Tipo de solicitud</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="agenda-tipo" value="dias_sueltos" checked><span>Días sueltos</span></label>
+              <label class="chip"><input type="radio" name="agenda-tipo" value="recurrente"><span>Servicio recurrente</span></label>
+            </div>
+          </fieldset>
+
+          <div id="agenda-sueltos" class="agenda__panel">
+            <p class="agenda__hint">Marca uno o más días (desde mañana y hasta 90 días más).</p>
+            <div class="cal">
+              <div class="cal__header">
+                <button type="button" class="cal__nav" id="agenda-cal-prev" aria-label="Mes anterior">&lsaquo;</button>
+                <span class="cal__title" id="agenda-cal-title"></span>
+                <button type="button" class="cal__nav" id="agenda-cal-next" aria-label="Mes siguiente">&rsaquo;</button>
+              </div>
+              <div class="cal__weekdays">
+                <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+              </div>
+              <div class="cal__grid" id="agenda-cal-grid"></div>
+            </div>
+            <p class="agenda__count" id="agenda-cal-count"></p>
+          </div>
+
+          <div id="agenda-recurrente" class="agenda__panel" hidden>
+            <fieldset class="agenda__fieldset">
+              <legend>Días de la semana</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="1"><span>Lunes</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="2"><span>Martes</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="3"><span>Miércoles</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="4"><span>Jueves</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="5"><span>Viernes</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="6"><span>Sábado</span></label>
+                <label class="chip"><input type="checkbox" name="agenda-dia" value="7"><span>Domingo</span></label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <label for="agenda-fecha-inicio">Fecha de inicio</label>
+              <input type="date" id="agenda-fecha-inicio">
+            </div>
+          </div>
+
+          <fieldset class="agenda__fieldset">
+            <legend>Horario</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="agenda-franja" value="manana"><span>Mañana</span></label>
+              <label class="chip"><input type="radio" name="agenda-franja" value="tarde"><span>Tarde</span></label>
+              <label class="chip"><input type="radio" name="agenda-franja" value="todo_el_dia"><span>Todo el día</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="agenda-notas">Notas (opcional)</label>
+            <textarea id="agenda-notas" rows="3" placeholder="Cuéntanos cualquier detalle que debamos saber"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Enviar solicitud</button>
+          <div id="agenda-feedback" class="form-feedback"></div>
+        </form>
+
+        <div class="agenda__mis">
+          <h3 class="agenda__mis-title">Mis solicitudes</h3>
+          <div id="agenda-lista" class="agenda__lista"></div>
         </div>
       </div>
     </div>
@@ -422,7 +638,7 @@
           <div class="footer__logo">
             <img src="images/logo-limpiohogar.png" alt="LimpioHogar" height="15">
           </div>
-          <p class="footer__desc">Agencia de intermediación de servicios de aseo doméstico en Chile.</p>
+          <p class="footer__desc">Agencia de intermediación de servicios para el hogar en Chile.</p>
           <p class="footer__rut">RUT: 78.385.616-6</p>
         </div>
         <div class="footer__col">
@@ -437,10 +653,14 @@
         <div class="footer__col">
           <h4>Servicios</h4>
           <ul>
-            <li><span>Limpieza General</span></li>
-            <li><span>Limpieza Profunda</span></li>
-            <li><span>Mantención Regular</span></li>
-            <li><span>Servicio Personalizado</span></li>
+            <li><span>Aseo</span></li>
+            <li><span>Nanas</span></li>
+            <li><span>Arreglos de techumbre</span></li>
+            <li><span>Gasfitería</span></li>
+            <li><span>Pintura</span></li>
+            <li><span>Limpieza de piscinas</span></li>
+            <li><span>Jardinería</span></li>
+            <li><span>Lavado de autos</span></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -463,9 +683,76 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <!-- ═══════════════ MODAL CUENTA ═══════════════ -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal__backdrop" data-auth-close></div>
+    <div class="auth-modal__dialog">
+      <button type="button" class="auth-modal__close" data-auth-close aria-label="Cerrar">&times;</button>
+      <h2 class="auth-modal__title" id="auth-modal-title">Tu cuenta LimpioHogar</h2>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tabs__tab is-active" role="tab" aria-selected="true" data-auth-tab="login">Ingresar</button>
+        <button type="button" class="auth-tabs__tab" role="tab" aria-selected="false" data-auth-tab="signup">Crear cuenta</button>
+      </div>
+
+      <form id="login-form" class="auth-panel" data-auth-panel="login" novalidate>
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" autocomplete="email" required placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" autocomplete="current-password" required placeholder="Tu contraseña">
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Ingresar</button>
+        <div id="login-feedback" class="form-feedback"></div>
+      </form>
+
+      <form id="signup-form" class="auth-panel" data-auth-panel="signup" novalidate hidden>
+        <div class="form-group">
+          <label for="signup-nombre">Nombre completo</label>
+          <input type="text" id="signup-nombre" autocomplete="name" required placeholder="Tu nombre completo">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-email">Correo electrónico</label>
+            <input type="email" id="signup-email" autocomplete="email" required placeholder="tu@correo.com">
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Contraseña</label>
+            <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-telefono">Teléfono</label>
+            <input type="tel" id="signup-telefono" autocomplete="tel" required placeholder="+56 9 1234 5678">
+          </div>
+          <div class="form-group">
+            <label for="signup-comuna">Comuna</label>
+            <input type="text" id="signup-comuna" required placeholder="Tu comuna">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-direccion">Dirección</label>
+          <input type="text" id="signup-direccion" autocomplete="street-address" required placeholder="Calle, número, depto.">
+        </div>
+        <div class="form-group">
+          <label for="signup-necesita">¿Qué necesitas?</label>
+          <textarea id="signup-necesita" rows="3" required placeholder="Cuéntanos qué servicio buscas"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Crear cuenta</button>
+        <div id="signup-feedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/formspree.js"></script>
   <script src="js/supabase.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/agenda.js"></script>
 </body>
 </html>
