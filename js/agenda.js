@@ -10,7 +10,7 @@
   const SERVICIOS = {
     aseo: 'Aseo',
     nana: 'Nana',
-    techumbre: 'Arreglos de techumbre',
+    cerrajeria: 'Cerrajería',
     gasfiteria: 'Gasfitería',
     pintura: 'Pintura',
     piscinas: 'Limpieza de piscinas',
